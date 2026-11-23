@@ -1,14 +1,15 @@
 package com.dogusumit.rotatescreen2;
 
+import android.Manifest;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
-import android.provider.Settings;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -19,17 +20,28 @@ import android.widget.CompoundButton;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final int REQ_POST_NOTIFICATIONS = 1001;
+
     final Context context = this;
+    private CheckBox bildirimKutusu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        kenarBosluklariniAyarla();
 
         final SharedPreferences settings = context.getSharedPreferences("com.dogusumit.rotatescreen2", 0);
         final SharedPreferences.Editor editor = settings.edit();
@@ -65,23 +77,62 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        CheckBox checkBox2 = (CheckBox) findViewById(R.id.checkbox2);
-        checkBox2.setChecked(bildirim);
-        checkBox2.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+        bildirimKutusu = (CheckBox) findViewById(R.id.checkbox2);
+        bildirimKutusu.setChecked(bildirim);
+        bildirimKutusu.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 editor.putBoolean("Notification", isChecked);
                 editor.apply();
+                if (isChecked)
+                    bildirimIzniIste();
                 if ( izinleriKontrolEt() )
                     servisBaslat();
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN && isChecked)
-                    toastla(getString(R.string.jellybean));
             }
         });
+    }
 
-        AdView mAdView = (AdView) findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder().build();
-        mAdView.loadAd(adRequest);
+    /**
+     * Android 15 (API 35) ve sonrasında uygulama kenardan kenara çizilir.
+     * İçeriğin sistem çubuklarının altında kalmaması için boşluk eklenir.
+     */
+    private void kenarBosluklariniAyarla() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM)
+            return;
+
+        final View root = findViewById(R.id.root);
+        ViewCompat.setOnApplyWindowInsetsListener(root, new OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
+                Insets bars = insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return insets;
+            }
+        });
+    }
+
+    private void bildirimIzniIste() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_POST_NOTIFICATIONS);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_POST_NOTIFICATIONS) {
+            boolean izinVerildi = grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (!izinVerildi && bildirimKutusu != null && bildirimKutusu.isChecked()) {
+                bildirimKutusu.setChecked(false);
+                toastla(getString(R.string.bildirim_izni_gerekli));
+            }
+        }
     }
 
     boolean izinleriKontrolEt() {
@@ -111,7 +162,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void servisBaslat() {
         try {
-                startService(new Intent(this, MyService.class));
+            ContextCompat.startForegroundService(this, new Intent(this, MyService.class));
         } catch (Exception e) {
             toastla(e.getLocalizedMessage());
         }
@@ -169,16 +220,15 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.oyla:
-                uygulamayiOyla();
-                return true;
-            case R.id.market:
-                marketiAc();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+        int itemId = item.getItemId();
+        if (itemId == R.id.oyla) {
+            uygulamayiOyla();
+            return true;
+        } else if (itemId == R.id.market) {
+            marketiAc();
+            return true;
         }
+        return super.onOptionsItemSelected(item);
     }
 
     void toastla(String s) {

@@ -2,11 +2,13 @@ package com.dogusumit.rotatescreen2;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 public class EskiVersActivity extends AppCompatActivity {
 
@@ -25,7 +27,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action0");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     renkGuncelle(0);
                 } catch (Exception e){
@@ -40,7 +42,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action1");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     renkGuncelle(1);
                 } catch (Exception e){
@@ -55,7 +57,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action2");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     renkGuncelle(2);
                 } catch (Exception e){
@@ -70,7 +72,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action3");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     renkGuncelle(3);
                 } catch (Exception e){
@@ -85,7 +87,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action4");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     renkGuncelle(4);
                 } catch (Exception e){
@@ -100,7 +102,7 @@ public class EskiVersActivity extends AppCompatActivity {
                 try {
                     Intent intent=new Intent(getApplicationContext(),MyService.class);
                     intent.setAction("action5");
-                    startService(intent);
+                    ContextCompat.startForegroundService(getApplicationContext(), intent);
 
                     kilit = !kilit;
                     renkGuncelle(5);

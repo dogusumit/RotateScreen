@@ -1,7 +1,6 @@
 package com.dogusumit.rotatescreen2;
 
-import android.app.NotificationManager;
-import android.app.PendingIntent;
+import android.app.Notification;
 import android.app.Service;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
@@ -9,12 +8,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
-import android.graphics.BitmapFactory;
+import android.content.pm.ServiceInfo;
 import android.graphics.PixelFormat;
 import android.os.Build;
 import android.os.IBinder;
 import android.provider.Settings;
-import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 import android.view.Surface;
 import android.view.View;
@@ -22,11 +20,10 @@ import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
 
 public class MyService extends Service {
-    private final static int myNotificationID = new AtomicInteger(0).intValue();
+    private static final String TAG = "MyService";
+
     LinearLayout oriChng;
     WindowManager.LayoutParams oriPrm;
     WindowManager wm;
@@ -35,41 +32,92 @@ public class MyService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // Foreground servis başlatıldıktan sonra 5 saniye içinde bildirim şart.
+        bildirimiGuncelle();
+
         try {
+            if (!izinlerVerildi()) {
+                stopSelf();
+                return START_NOT_STICKY;
+            }
+
             if (intent != null)
                 if (intent.getAction() != null)
                     actionYorumla(intent.getAction());
+
             ekranDondur();
             updateWidget(getApplicationContext());
-            bildirimGoster();
+            bildirimiGuncelle();
         } catch (Exception e) {
-            Log.e("onStartCommand : ",e.getMessage());
+            Log.e(TAG, String.valueOf(e.getMessage()));
         }
         return START_STICKY;
     }
 
     @Override
     public IBinder onBind(Intent intent) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        return null;
     }
 
     @Override
     public void onCreate() {
+        super.onCreate();
+
+        sharedPreferences = getApplicationContext().getSharedPreferences("com.dogusumit.rotatescreen2", 0);
+        MyNotification.createChannels(this);
+
         oriChng = new LinearLayout(getBaseContext());
         oriChng.setClickable(false);
         oriChng.setFocusable(false);
         oriChng.setFocusableInTouchMode(false);
         oriChng.setLongClickable(false);
         oriChng.setVisibility(View.VISIBLE);
+
+        int tip;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            tip = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+        else
+            tip = WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY;
+
         oriPrm = new WindowManager.LayoutParams(
-                WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                tip, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                 | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.RGBA_8888);
         wm = (WindowManager) getSystemService(Service.WINDOW_SERVICE);
 
         isAdded = false;
+    }
 
-        sharedPreferences = getApplicationContext().getSharedPreferences("com.dogusumit.rotatescreen2", 0);
+    @Override
+    public void onDestroy() {
+        if (isAdded && wm != null) {
+            try {
+                wm.removeView(oriChng);
+            } catch (Exception e) {
+                Log.e(TAG, String.valueOf(e.getMessage()));
+            }
+            isAdded = false;
+        }
+        super.onDestroy();
+    }
+
+    private boolean izinlerVerildi() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
+            return Settings.System.canWrite(this) && Settings.canDrawOverlays(this);
+        return true;
+    }
+
+    private void bildirimiGuncelle() {
+        try {
+            Notification bildirim = MyNotification.build(this);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+                startForeground(MyNotification.NOTIFICATION_ID, bildirim,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+            else
+                startForeground(MyNotification.NOTIFICATION_ID, bildirim);
+        } catch (Exception e) {
+            Log.e(TAG, String.valueOf(e.getMessage()));
+        }
     }
 
     void ekranDondur() {
@@ -199,57 +247,6 @@ public class MyService extends Service {
                 context.sendBroadcast(intent);
             } catch (Exception e) {
                 Toast.makeText(context, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-            }
-        }
-    }
-
-    void bildirimGoster() {
-        boolean widget = sharedPreferences.getBoolean("Notification", false);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            if (widget) {
-                try {
-                    new MyNotification(this, myNotificationID);
-                } catch (Exception e) {
-                    Toast.makeText(getApplicationContext(), e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                try {
-                    NotificationManager mNotificationManager = (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
-                    mNotificationManager.cancel(myNotificationID);
-                } catch (Exception e) {
-                    Toast.makeText(getApplicationContext(), e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                }
-            }
-        } else {
-            if (widget) {
-                try {
-                    NotificationCompat.Builder builder =
-                            new NotificationCompat.Builder(this)
-                                    .setSmallIcon(R.mipmap.ic_none)
-                                    .setContentTitle(getString(R.string.app_name))
-                                    .setContentText(getString(R.string.str5))
-                                    .setOngoing(true)
-                                    .setLargeIcon(BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher));
-
-                    Intent notificationIntent = new Intent(this, EskiVersActivity.class);
-                    PendingIntent contentIntent = PendingIntent.getActivity(getApplicationContext(), 0, notificationIntent,
-                            PendingIntent.FLAG_UPDATE_CURRENT);
-                    builder.setContentIntent(contentIntent);
-
-                    NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-                    manager.notify(myNotificationID, builder.build());
-
-                } catch (Exception e) {
-                    Toast.makeText(getApplicationContext(), e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                try {
-                    NotificationManager mNotificationManager = (NotificationManager) this.getSystemService(Context.NOTIFICATION_SERVICE);
-                    mNotificationManager.cancel(myNotificationID);
-                } catch (Exception e) {
-                    Toast.makeText(getApplicationContext(), e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                }
             }
         }
     }

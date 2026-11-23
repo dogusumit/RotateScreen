@@ -4,7 +4,6 @@
     <string name="oyla">Uygulamayı Oyla</string>
     <string name="market">Diğer Uygulamalarım</string>
     <string name="play_store_id">dogusumit</string>
-    <string name="banner_ad_unit_id">ca-app-pub-4322301902835072/4659802496</string>
     <string-array name="spin_items">
         <item>Otomatik</item>
         <item>Dikey</item>
@@ -22,6 +21,8 @@
     <string name="desc3">Yatay</string>
     <string name="desc4">Ters Yatay</string>
     <string name="desc5">Kilitli</string>
-    <string name="jellybean">Üzgünüm, Android 4.1(Jelly Bean)  \'den önceki sürümlerde butonsuz bildirim yapmak zorundaydım :(</string>
     <string name="str5">Yönü değiştirmek dokunun.</string>
+    <string name="channel_controls">Yön kontrolleri</string>
+    <string name="channel_service">Arka plan servisi</string>
+    <string name="bildirim_izni_gerekli">Bildirim alanı kontrollerini göstermek için bildirim izni gerekiyor.</string>
 </resources>

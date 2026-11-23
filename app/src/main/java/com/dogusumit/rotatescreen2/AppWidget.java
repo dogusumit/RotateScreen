@@ -1,11 +1,9 @@
 package com.dogusumit.rotatescreen2;
 
-import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.widget.RemoteViews;
 
@@ -22,19 +20,12 @@ public class AppWidget extends AppWidgetProvider {
 
     RemoteViews klikEkle(Context context) {
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.app_widget);
-        Intent intent=new Intent(context,MyService.class);
-        intent.setAction("action0");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_0, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
-        intent.setAction("action1");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_1, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
-        intent.setAction("action2");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_2, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
-        intent.setAction("action3");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_3, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
-        intent.setAction("action4");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_4, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
-        intent.setAction("action5");
-        remoteViews.setOnClickPendingIntent(R.id.wid_but_5, PendingIntent.getService(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_0, MyNotification.serviceIntent(context, "action0", 10));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_1, MyNotification.serviceIntent(context, "action1", 11));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_2, MyNotification.serviceIntent(context, "action2", 12));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_3, MyNotification.serviceIntent(context, "action3", 13));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_4, MyNotification.serviceIntent(context, "action4", 14));
+        remoteViews.setOnClickPendingIntent(R.id.wid_but_5, MyNotification.serviceIntent(context, "action5", 15));
 
         SharedPreferences settings = context.getSharedPreferences("com.dogusumit.rotatescreen2", 0);
         int yon = settings.getInt("Orientation",0);
@@ -79,6 +70,8 @@ public class AppWidget extends AppWidgetProvider {
                 remoteViews.setImageViewResource(R.id.wid_but_2,R.mipmap.telefon);
                 remoteViews.setImageViewResource(R.id.wid_but_3,R.mipmap.telefon);
                 remoteViews.setImageViewResource(R.id.wid_but_4,R.mipmap.telefon_mavi);
+                break;
+            default:
                 break;
         }
         return remoteViews;

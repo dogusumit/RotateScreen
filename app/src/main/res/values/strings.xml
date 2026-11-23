@@ -4,7 +4,6 @@
     <string name="oyla">Rate App</string>
     <string name="market">My Other Apps</string>
     <string name="play_store_id">dogusumit</string>
-    <string name="banner_ad_unit_id">ca-app-pub-4322301902835072/4659802496</string>
     <string-array name="spin_items">
         <item>Automatic</item>
         <item>Portrait</item>
@@ -22,6 +21,8 @@
     <string name="desc3">Landscape</string>
     <string name="desc4">Reverse Landscape</string>
     <string name="desc5">Locked</string>
-    <string name="jellybean">Sorry , customized notification isn\'t supported in versions earlier than Android 4.1(Jelly Bean) :(</string>
     <string name="str5">Touch for change rotation.</string>
+    <string name="channel_controls">Orientation controls</string>
+    <string name="channel_service">Background service</string>
+    <string name="bildirim_izni_gerekli">Notification permission is required to show the notification panel controls.</string>
 </resources>
