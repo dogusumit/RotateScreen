@@ -1,13 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:background="@color/gri">
+    android:orientation="horizontal">
 
     <ImageButton
         android:id="@+id/wid_but_0"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc0"
@@ -16,8 +16,8 @@
 
     <ImageButton
         android:id="@+id/wid_but_1"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc1"
@@ -26,41 +26,38 @@
 
     <ImageButton
         android:id="@+id/wid_but_2"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc2"
-        android:rotation="180"
         android:scaleType="fitCenter"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_180" />
 
     <ImageButton
         android:id="@+id/wid_but_3"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc3"
-        android:rotation="270"
         android:scaleType="fitCenter"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_90" />
 
     <ImageButton
         android:id="@+id/wid_but_4"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc4"
-        android:rotation="90"
         android:scaleType="fitCenter"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_270" />
 
     <ImageButton
         android:id="@+id/wid_but_5"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
         android:layout_weight="1"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc5"

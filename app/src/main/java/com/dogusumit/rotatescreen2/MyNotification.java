@@ -129,37 +129,37 @@ final class MyNotification {
             case 0:
                 remoteViews.setImageViewResource(R.id.notif_but_0, R.mipmap.otomatik_mavi);
                 remoteViews.setImageViewResource(R.id.notif_but_1, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_2, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_3, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_4, R.mipmap.telefon);
+                remoteViews.setImageViewResource(R.id.notif_but_2, R.drawable.ic_telefon_180);
+                remoteViews.setImageViewResource(R.id.notif_but_3, R.drawable.ic_telefon_90);
+                remoteViews.setImageViewResource(R.id.notif_but_4, R.drawable.ic_telefon_270);
                 break;
             case 1:
                 remoteViews.setImageViewResource(R.id.notif_but_0, R.mipmap.otomatik);
                 remoteViews.setImageViewResource(R.id.notif_but_1, R.mipmap.telefon_mavi);
-                remoteViews.setImageViewResource(R.id.notif_but_2, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_3, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_4, R.mipmap.telefon);
+                remoteViews.setImageViewResource(R.id.notif_but_2, R.drawable.ic_telefon_180);
+                remoteViews.setImageViewResource(R.id.notif_but_3, R.drawable.ic_telefon_90);
+                remoteViews.setImageViewResource(R.id.notif_but_4, R.drawable.ic_telefon_270);
                 break;
             case 2:
                 remoteViews.setImageViewResource(R.id.notif_but_0, R.mipmap.otomatik);
                 remoteViews.setImageViewResource(R.id.notif_but_1, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_2, R.mipmap.telefon_mavi);
-                remoteViews.setImageViewResource(R.id.notif_but_3, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_4, R.mipmap.telefon);
+                remoteViews.setImageViewResource(R.id.notif_but_2, R.drawable.ic_telefon_mavi_180);
+                remoteViews.setImageViewResource(R.id.notif_but_3, R.drawable.ic_telefon_90);
+                remoteViews.setImageViewResource(R.id.notif_but_4, R.drawable.ic_telefon_270);
                 break;
             case 3:
                 remoteViews.setImageViewResource(R.id.notif_but_0, R.mipmap.otomatik);
                 remoteViews.setImageViewResource(R.id.notif_but_1, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_2, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_3, R.mipmap.telefon_mavi);
-                remoteViews.setImageViewResource(R.id.notif_but_4, R.mipmap.telefon);
+                remoteViews.setImageViewResource(R.id.notif_but_2, R.drawable.ic_telefon_180);
+                remoteViews.setImageViewResource(R.id.notif_but_3, R.drawable.ic_telefon_mavi_90);
+                remoteViews.setImageViewResource(R.id.notif_but_4, R.drawable.ic_telefon_270);
                 break;
             case 4:
                 remoteViews.setImageViewResource(R.id.notif_but_0, R.mipmap.otomatik);
                 remoteViews.setImageViewResource(R.id.notif_but_1, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_2, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_3, R.mipmap.telefon);
-                remoteViews.setImageViewResource(R.id.notif_but_4, R.mipmap.telefon_mavi);
+                remoteViews.setImageViewResource(R.id.notif_but_2, R.drawable.ic_telefon_180);
+                remoteViews.setImageViewResource(R.id.notif_but_3, R.drawable.ic_telefon_90);
+                remoteViews.setImageViewResource(R.id.notif_but_4, R.drawable.ic_telefon_mavi_270);
                 break;
             default:
                 break;

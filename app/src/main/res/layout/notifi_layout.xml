@@ -34,9 +34,8 @@
         android:adjustViewBounds="true"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc2"
-        android:rotation="180"
         android:scaleType="center"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_180" />
 
     <ImageButton
         android:id="@+id/notif_but_3"
@@ -46,9 +45,8 @@
         android:adjustViewBounds="true"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc3"
-        android:rotation="270"
         android:scaleType="center"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_90" />
 
     <ImageButton
         android:id="@+id/notif_but_4"
@@ -58,9 +56,8 @@
         android:adjustViewBounds="true"
         android:background="@android:color/transparent"
         android:contentDescription="@string/desc4"
-        android:rotation="90"
         android:scaleType="center"
-        android:src="@mipmap/telefon" />
+        android:src="@drawable/ic_telefon_270" />
 
     <ImageButton
         android:id="@+id/notif_but_5"

@@ -12,17 +12,39 @@
         <item>Ters Yatay</item>
     </string-array>
     <string name="str1">Yönü Kilitle</string>
-    <string name="str2">Yön kilitlendiği zaman diğer uygulamalar yönü değiştiremez. Örneğin: Youtube tam ekran video açarken ekranı yatay yapmak ister</string>
+    <string name="str2">Ekran yönü kilitlendiğinde, arka plan servisi seçilen yönü tüm sistem genelinde sabit tutar. Diğer uygulamaların (YouTube, oyunlar, kamera vb.) ekran yönünü otomatik değiştirmesini engeller.</string>
     <string name="str3">Bildirim Alanında Göster</string>
-    <string name="str4">Uygulamanın Widget\'ı vardır, eklemek isterseniz: ana ekrana dönün, boş bir yere basılı tutun, Widgetlar\'a tıklayın ve Ekran Döndürmeyi bulana kadar ekranı kaydırın</string>
+    <string name="str4">Uygulamanın masaüstü widget\'ı ile ekran yönünü tek dokunuşla değiştirebilirsiniz.\n\nWidget Ekleme Adımları:\n1. Ana ekranda boş bir yere basılı tutun.\n2. Widgetlar butonuna dokunun.\n3. Ekran Döndürme 2 uygulamasını bulup ana ekrana sürükleyin.</string>
     <string name="desc0">Otomatik</string>
     <string name="desc1">Dikey</string>
     <string name="desc2">Ters Dikey</string>
     <string name="desc3">Yatay</string>
     <string name="desc4">Ters Yatay</string>
     <string name="desc5">Kilitli</string>
-    <string name="str5">Yönü değiştirmek dokunun.</string>
+    <string name="str5">Yönü değiştirmek için dokunun.</string>
     <string name="channel_controls">Yön kontrolleri</string>
     <string name="channel_service">Arka plan servisi</string>
     <string name="bildirim_izni_gerekli">Bildirim alanı kontrollerini göstermek için bildirim izni gerekiyor.</string>
+
+    <!-- UI Strings -->
+    <string name="active_orientation_format">Aktif: %s</string>
+    <string name="sdk_info_format">Cihaz: Android %1$s (API %2$d)</string>
+    <string name="section_orientation_title">Ekran Yönü ve Kilit</string>
+    <string name="section_notification_title">Bildirim Alanı Kontrolleri</string>
+    <string name="section_permissions_title">Gerekli İzinler ve SDK Durumu</string>
+    <string name="section_permissions_subtitle">Cihazınızın Android SDK sürümüne göre talep edilen izinler:</string>
+    <string name="section_widget_title">Widget Kullanım Rehberi</string>
+
+    <string name="perm_overlay_title">Üstte Gösterilme İzni (Overlay)</string>
+    <string name="perm_overlay_desc_req">Android 6.0+ (API 23+) - Yönü tüm uygulamaların üstünde kilitler.</string>
+
+    <string name="perm_write_settings_title">Sistem Ayarlarını Değiştirme</string>
+    <string name="perm_write_settings_desc_req">Android 6.0+ (API 23+) - Sistem ekran döndürme ayarlarını değiştirir.</string>
+
+    <string name="perm_notification_title">Bildirim Gönderme İzni</string>
+    <string name="perm_notification_desc_req">Android 13+ (API 33+) - Bildirim panelinde yön butonlarını gösterir.</string>
+
+    <string name="perm_status_granted">Verildi ✓</string>
+    <string name="perm_status_denied">Verilmedi ✕</string>
+    <string name="btn_grant">İzin Ver</string>
 </resources>

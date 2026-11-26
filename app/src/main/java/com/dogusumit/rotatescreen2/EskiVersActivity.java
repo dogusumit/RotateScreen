@@ -14,11 +14,15 @@ public class EskiVersActivity extends AppCompatActivity {
 
     ImageButton ib0,ib1,ib2,ib3,ib4,ib5;
     boolean kilit;
+    private SharedPreferences sharedPreferences;
+    private SharedPreferences.OnSharedPreferenceChangeListener preferenceChangeListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.eskiverslayout);
+
+        sharedPreferences = getApplicationContext().getSharedPreferences("com.dogusumit.rotatescreen2", 0);
 
         ib0 = (ImageButton) findViewById(R.id.actv_but_0);
         ib0.setOnClickListener(new View.OnClickListener() {
@@ -112,13 +116,49 @@ public class EskiVersActivity extends AppCompatActivity {
             }
         });
 
+        preferenceChangeListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
+            @Override
+            public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
+                uiGuncelle();
+            }
+        };
 
-        SharedPreferences settings = getApplicationContext().getSharedPreferences("com.dogusumit.rotatescreen2", 0);
-        int yon = settings.getInt("Orientation",0);
-        kilit = settings.getBoolean("Lock",false);
+        uiGuncelle();
+    }
 
-        if (kilit)
+    @Override
+    protected void onResume() {
+        super.onResume();
+        uiGuncelle();
+        if (sharedPreferences != null && preferenceChangeListener != null) {
+            sharedPreferences.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (sharedPreferences != null && preferenceChangeListener != null) {
+            sharedPreferences.unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
+        }
+    }
+
+    private void uiGuncelle() {
+        if (sharedPreferences == null) return;
+        int yon = sharedPreferences.getInt("Orientation", 0);
+        kilit = sharedPreferences.getBoolean("Lock", false);
+
+        ib0.setImageResource(R.mipmap.otomatik);
+        ib1.setImageResource(R.mipmap.telefon);
+        ib2.setImageResource(R.drawable.ic_telefon_180);
+        ib3.setImageResource(R.drawable.ic_telefon_90);
+        ib4.setImageResource(R.drawable.ic_telefon_270);
+
+        if (kilit) {
             ib5.setImageResource(R.mipmap.kilit_mavi);
+        } else {
+            ib5.setImageResource(R.mipmap.kilitle);
+        }
 
         switch (yon) {
             case 0:
@@ -128,13 +168,13 @@ public class EskiVersActivity extends AppCompatActivity {
                 ib1.setImageResource(R.mipmap.telefon_mavi);
                 break;
             case 2:
-                ib2.setImageResource(R.mipmap.telefon_mavi);
+                ib2.setImageResource(R.drawable.ic_telefon_mavi_180);
                 break;
             case 3:
-                ib3.setImageResource(R.mipmap.telefon_mavi);
+                ib3.setImageResource(R.drawable.ic_telefon_mavi_90);
                 break;
             case 4:
-                ib4.setImageResource(R.mipmap.telefon_mavi);
+                ib4.setImageResource(R.drawable.ic_telefon_mavi_270);
                 break;
         }
     }
@@ -144,39 +184,39 @@ public class EskiVersActivity extends AppCompatActivity {
             case 0:
                 ib0.setImageResource(R.mipmap.otomatik_mavi);
                 ib1.setImageResource(R.mipmap.telefon);
-                ib2.setImageResource(R.mipmap.telefon);
-                ib3.setImageResource(R.mipmap.telefon);
-                ib4.setImageResource(R.mipmap.telefon);
+                ib2.setImageResource(R.drawable.ic_telefon_180);
+                ib3.setImageResource(R.drawable.ic_telefon_90);
+                ib4.setImageResource(R.drawable.ic_telefon_270);
                 kilit = false;
                 ib5.setImageResource(R.mipmap.kilitle);
                 break;
             case 1:
                 ib0.setImageResource(R.mipmap.otomatik);
                 ib1.setImageResource(R.mipmap.telefon_mavi);
-                ib2.setImageResource(R.mipmap.telefon);
-                ib3.setImageResource(R.mipmap.telefon);
-                ib4.setImageResource(R.mipmap.telefon);
+                ib2.setImageResource(R.drawable.ic_telefon_180);
+                ib3.setImageResource(R.drawable.ic_telefon_90);
+                ib4.setImageResource(R.drawable.ic_telefon_270);
                 break;
             case 2:
                 ib0.setImageResource(R.mipmap.otomatik);
                 ib1.setImageResource(R.mipmap.telefon);
-                ib2.setImageResource(R.mipmap.telefon_mavi);
-                ib3.setImageResource(R.mipmap.telefon);
-                ib4.setImageResource(R.mipmap.telefon);
+                ib2.setImageResource(R.drawable.ic_telefon_mavi_180);
+                ib3.setImageResource(R.drawable.ic_telefon_90);
+                ib4.setImageResource(R.drawable.ic_telefon_270);
                 break;
             case 3:
                 ib0.setImageResource(R.mipmap.otomatik);
                 ib1.setImageResource(R.mipmap.telefon);
-                ib2.setImageResource(R.mipmap.telefon);
-                ib3.setImageResource(R.mipmap.telefon_mavi);
-                ib4.setImageResource(R.mipmap.telefon);
+                ib2.setImageResource(R.drawable.ic_telefon_180);
+                ib3.setImageResource(R.drawable.ic_telefon_mavi_90);
+                ib4.setImageResource(R.drawable.ic_telefon_270);
                 break;
             case 4:
                 ib0.setImageResource(R.mipmap.otomatik);
                 ib1.setImageResource(R.mipmap.telefon);
-                ib2.setImageResource(R.mipmap.telefon);
-                ib3.setImageResource(R.mipmap.telefon);
-                ib4.setImageResource(R.mipmap.telefon_mavi);
+                ib2.setImageResource(R.drawable.ic_telefon_180);
+                ib3.setImageResource(R.drawable.ic_telefon_90);
+                ib4.setImageResource(R.drawable.ic_telefon_mavi_270);
                 break;
             case 5:
                 if (kilit)

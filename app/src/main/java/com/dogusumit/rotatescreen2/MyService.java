@@ -18,6 +18,7 @@ import android.view.Surface;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
+import android.widget.RemoteViews;
 import android.widget.Toast;
 
 
@@ -81,7 +82,8 @@ public class MyService extends Service {
 
         oriPrm = new WindowManager.LayoutParams(
                 tip, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-                | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
                 PixelFormat.RGBA_8888);
         wm = (WindowManager) getSystemService(Service.WINDOW_SERVICE);
 
@@ -102,8 +104,12 @@ public class MyService extends Service {
     }
 
     private boolean izinlerVerildi() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-            return Settings.System.canWrite(this) && Settings.canDrawOverlays(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            boolean canWrite = Settings.System.canWrite(this);
+            boolean canDraw = Settings.canDrawOverlays(this);
+            Log.d(TAG, "izinlerVerildi: canWrite=" + canWrite + ", canDraw=" + canDraw);
+            return canWrite && canDraw;
+        }
         return true;
     }
 
@@ -235,19 +241,19 @@ public class MyService extends Service {
     }
 
     void updateWidget(Context context) {
-        boolean widget = sharedPreferences.getBoolean("Widget", false);
-        if (widget) {
-            try {
-                Intent intent = new Intent(context, AppWidget.class);
-                intent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-                ComponentName thisWidget = new ComponentName(context, AppWidget.class);
-                AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-                int[] allWidgetIds = appWidgetManager.getAppWidgetIds(thisWidget);
-                intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, allWidgetIds);
-                context.sendBroadcast(intent);
-            } catch (Exception e) {
-                Toast.makeText(context, e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+        try {
+            ComponentName thisWidget = new ComponentName(context, AppWidget.class);
+            AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
+            int[] allWidgetIds = appWidgetManager.getAppWidgetIds(thisWidget);
+            if (allWidgetIds != null && allWidgetIds.length > 0) {
+                AppWidget appWidgetProvider = new AppWidget();
+                for (int widgetId : allWidgetIds) {
+                    RemoteViews remoteViews = appWidgetProvider.klikEkle(context);
+                    appWidgetManager.updateAppWidget(widgetId, remoteViews);
+                }
             }
+        } catch (Exception e) {
+            Log.e(TAG, "updateWidget error: " + e.getMessage());
         }
     }
 }
