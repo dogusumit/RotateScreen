@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Rotate Screen 2</string>
+    <string name="app_subtitle">Screen rotation and orientation lock management center</string>
     <string name="oyla">Rate App</string>
     <string name="market">My Other Apps</string>
     <string name="play_store_id">dogusumit</string>
@@ -12,9 +13,12 @@
         <item>Reverse Landscape</item>
     </string-array>
     <string name="str1">Lock Orientation</string>
-    <string name="str2">When orientation is locked, the background service forces your chosen rotation across all apps. This prevents other apps (such as YouTube, games, or camera) from changing screen orientation automatically.</string>
+    <string name="str2">Forces your chosen rotation across all apps.</string>
     <string name="str3">Show on Notification Panel</string>
+    <string name="str3_desc">Displays orientation switch controls directly in notification shade.</string>
+    <string name="selected_orientation_label">Target Orientation</string>
     <string name="str4">Rotate Screen 2 widget allows quick orientation toggling directly from your home screen.\n\nSteps to add widget:\n1. Long press on an empty space on your home screen.\n2. Tap Widgets.\n3. Find Rotate Screen 2 and drag it to your screen.</string>
+    <string name="str4_short">Widget: Long press home screen › Widgets › Rotate Screen 2</string>
     <string name="desc0">Automatic</string>
     <string name="desc1">Portrait</string>
     <string name="desc2">Reverse Portrait</string>
@@ -36,13 +40,13 @@
     <string name="section_widget_title">Widget Instructions</string>
 
     <string name="perm_overlay_title">Draw Over Other Apps</string>
-    <string name="perm_overlay_desc_req">Android 6.0+ (API 23+) - Lock orientation over all apps.</string>
+    <string name="perm_overlay_desc_req">Android 6.0+ (API 23+)</string>
 
     <string name="perm_write_settings_title">Modify System Settings</string>
-    <string name="perm_write_settings_desc_req">Android 6.0+ (API 23+) - Modify system rotation settings.</string>
+    <string name="perm_write_settings_desc_req">Android 6.0+ (API 23+)</string>
 
     <string name="perm_notification_title">Post Notifications</string>
-    <string name="perm_notification_desc_req">Android 13+ (API 33+) - Show controls in notification panel.</string>
+    <string name="perm_notification_desc_req">Android 13+ (API 33+)</string>
 
     <string name="perm_status_granted">Granted ✓</string>
     <string name="perm_status_denied">Not Granted ✕</string>

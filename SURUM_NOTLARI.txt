@@ -1,0 +1,78 @@
+<en-US>
+• All ads have been completely removed! Enjoy a 100% ad-free experience.
+• Full compatibility and performance optimizations for Android 14, 15, and 16.
+• Updated notification panel controls and background service for improved stability.
+• General stability enhancements and bug fixes.
+</en-US>
+<de-DE>
+• Alle Anzeigen wurden vollständig entfernt! Genießen Sie eine 100% werbefreie Nutzung.
+• Volle Kompatibilität und Leistungsoptimierungen für Android 14, 15 und 16.
+• Aktualisierte Benachrichtigungsleisten-Steuerung und Hintergrunddienste für höhere Stabilität.
+• Allgemeine Stabilitätsverbesserungen und Fehlerbehebungen.
+</de-DE>
+<es-419>
+• ¡Se eliminaron todos los anuncios por completo! Disfruta de una experiencia 100% libre de publicidad.
+• Compatibilidad total y optimizaciones de rendimiento para Android 14, 15 y 16.
+• Controles del panel de notificaciones y servicio en segundo plano actualizados para mayor estabilidad.
+• Mejoras generales de estabilidad y corrección de errores.
+</es-419>
+<es-ES>
+• ¡Se han eliminado todos los anuncios por completo! Disfruta de una experiencia 100% sin publicidad.
+• Compatibilidad total y optimizaciones de rendimiento para Android 14, 15 y 16.
+• Controles del panel de notificaciones y servicio en segundo plano actualizados para mayor estabilidad.
+• Mejoras generales de estabilidad y corrección de errores.
+</es-ES>
+<fr-FR>
+• Toutes les publicités ont été entièrement supprimées ! Profitez d'une expérience 100 % sans publicité.
+• Compatibilité totale et optimisations des performances pour Android 14, 15 et 16.
+• Commandes du panneau de notifications et service en arrière-plan mis à jour pour une meilleure stabilité.
+• Améliorations générales de la stabilité et corrections de bugs.
+</fr-FR>
+<id>
+• Semua iklan telah dihapus sepenuhnya! Nikmati pengalaman 100% bebas iklan.
+• Kompatibilitas penuh dan optimasi performa untuk Android 14, 15, dan 16.
+• Kontrol panel notifikasi dan layanan latar belakang yang diperbarui untuk stabilitas lebih tinggi.
+• Peningkatan stabilitas umum dan perbaikan bug.
+</id>
+<it-IT>
+• Tutte le pubblicità sono state completamente rimosse! Goditi un'esperienza al 100% senza pubblicità.
+• Piena compatibilità e ottimizzazioni delle prestazioni per Android 14, 15 e 16.
+• Controlli del pannello delle notifiche e servizio in background aggiornati per una maggiore stabilità.
+• Miglioramenti generali della stabilità e correzioni di bug.
+</it-IT>
+<ja-JP>
+• 広告を完全に削除しました！100%広告なしでお楽しみいただけます。
+• Android 14、15、16 への完全対応およびパフォーマンスの最適化を行いました。
+• 通知パネルのコントロールおよびバックグラウンドサービスを更新し、安定性を向上させました。
+• 全体的な安定性の向上とバグの修正を行いました。
+</ja-JP>
+<ko-KR>
+• 모든 광고가 완전히 제거되었습니다! 100% 광고 없는 환경을 즐겨보세요.
+• Android 14, 15, 16 최신 버전과의 완전한 호환성 및 성능 최적화가 적용되었습니다.
+• 알림 패널 컨트롤 및 백그라운드 서비스가 업데이트되어 안정성이 향상되었습니다.
+• 전체적인 시스템 안정성 향상 및 버그 수정이 이루어졌습니다.
+</ko-KR>
+<pt-BR>
+• Todos os anúncios foram completamente removidos! Aproveite uma experiência 100% sem anúncios.
+• Compatibilidade total e otimizações de desempenho para Android 14, 15 e 16.
+• Controles do painel de notificações e serviço em segundo plano atualizados para maior stabilitade.
+• Melhorias gerais de estabilidade e correções de erros.
+</pt-BR>
+<th>
+• ลบโฆษณาออกทั้งหมดแล้ว! เพลิดเพลินกับการใช้งานแบบไร้โฆษณา 100%
+• รองรับการทำงานอย่างสมบูรณ์และเพิ่มประสิทธิภาพสำหรับ Android 14, 15 และ 16
+• ปรับปรุงการควบคุมบนแผงแจ้งเตือนและบริการเบื้องหลังเพื่อความเสถียรยิ่งขึ้น
+• ปรับปรุงความเสถียรโดยรวมและแก้ไขข้อผิดพลาดต่างๆ
+</th>
+<tr-TR>
+• Reklamlar tamamen kaldırıldı! Artık %100 reklamsız ve ücretsiz bir deneyim sunuyoruz.
+• Android 14, 15 ve 16 için tam uyumluluk ve performans iyileştirmeleri sağlandı.
+• Arka plan servisi ve bildirim paneli kontrolleri güncellenerek kararlılık artırıldı.
+• Genel sistem kararlılık geliştirmeleri ve hata düzeltmeleri yapıldı.
+</tr-TR>
+<zh-CN>
+• 完全移除所有广告！享受100%无广告体验。
+• 完全兼容 Android 14、15 和 16，并进行了性能优化。
+• 更新了通知面板控制和后台服务，提升了稳定性。
+• 整体稳定性提升及已知问题修复。
+</zh-CN>

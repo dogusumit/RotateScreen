@@ -3,6 +3,12 @@
 .idea/
 local.properties
 build/
+app/build/
+app/release/
 captures/
 .externalNativeBuild/
 .cxx/
+*.apk
+*.aab
+*.mp4
+screenshot*.png

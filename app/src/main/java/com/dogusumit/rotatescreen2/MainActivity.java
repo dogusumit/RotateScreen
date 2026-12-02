@@ -352,7 +352,7 @@ public class MainActivity extends AppCompatActivity {
                 public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
                     Insets bars = insets.getInsets(
                             WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-                    v.setPadding(bars.left, 0, bars.right, bars.bottom);
+                    v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                     return insets;
                 }
             });

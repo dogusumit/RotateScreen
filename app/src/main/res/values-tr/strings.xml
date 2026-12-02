@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ekran Döndürme 2</string>
+    <string name="app_subtitle">Ekran döndürme ve yön kilidi yönetim merkezi</string>
     <string name="oyla">Uygulamayı Oyla</string>
     <string name="market">Diğer Uygulamalarım</string>
     <string name="play_store_id">dogusumit</string>
@@ -12,9 +13,12 @@
         <item>Ters Yatay</item>
     </string-array>
     <string name="str1">Yönü Kilitle</string>
-    <string name="str2">Ekran yönü kilitlendiğinde, arka plan servisi seçilen yönü tüm sistem genelinde sabit tutar. Diğer uygulamaların (YouTube, oyunlar, kamera vb.) ekran yönünü otomatik değiştirmesini engeller.</string>
+    <string name="str2">Seçtiğiniz ekran yönünü tüm sistem genelinde sabit tutar.</string>
     <string name="str3">Bildirim Alanında Göster</string>
+    <string name="str3_desc">Cihazınızın bildirim panelinde hızlı yön butonları gösterir.</string>
+    <string name="selected_orientation_label">Hedef Ekran Yönü</string>
     <string name="str4">Uygulamanın masaüstü widget\'ı ile ekran yönünü tek dokunuşla değiştirebilirsiniz.\n\nWidget Ekleme Adımları:\n1. Ana ekranda boş bir yere basılı tutun.\n2. Widgetlar butonuna dokunun.\n3. Ekran Döndürme 2 uygulamasını bulup ana ekrana sürükleyin.</string>
+    <string name="str4_short">Widget: Ana ekrana basılı tutun › Widgetlar › Ekran Döndürme 2</string>
     <string name="desc0">Otomatik</string>
     <string name="desc1">Dikey</string>
     <string name="desc2">Ters Dikey</string>
@@ -36,13 +40,13 @@
     <string name="section_widget_title">Widget Kullanım Rehberi</string>
 
     <string name="perm_overlay_title">Üstte Gösterilme İzni (Overlay)</string>
-    <string name="perm_overlay_desc_req">Android 6.0+ (API 23+) - Yönü tüm uygulamaların üstünde kilitler.</string>
+    <string name="perm_overlay_desc_req">Android 6.0+ (API 23+)</string>
 
     <string name="perm_write_settings_title">Sistem Ayarlarını Değiştirme</string>
-    <string name="perm_write_settings_desc_req">Android 6.0+ (API 23+) - Sistem ekran döndürme ayarlarını değiştirir.</string>
+    <string name="perm_write_settings_desc_req">Android 6.0+ (API 23+)</string>
 
     <string name="perm_notification_title">Bildirim Gönderme İzni</string>
-    <string name="perm_notification_desc_req">Android 13+ (API 33+) - Bildirim panelinde yön butonlarını gösterir.</string>
+    <string name="perm_notification_desc_req">Android 13+ (API 33+)</string>
 
     <string name="perm_status_granted">Verildi ✓</string>
     <string name="perm_status_denied">Verilmedi ✕</string>
